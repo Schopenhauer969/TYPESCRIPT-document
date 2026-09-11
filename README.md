@@ -1,1047 +1,3115 @@
-# 🔷 TypeScript — Complete Guide (Beginner to Advanced)
+# TypeScript — Beginner to Advanced
 
-> A complete, hands-on guide to TypeScript — from your first typed variable to generics, advanced types, and production-ready configuration.
+> A complete TypeScript learning guide from **Beginner → Intermediate → Advanced**, with English and Khmer explanations.
 
 ---
 
 ## 📚 Table of Contents
 
-1. [Introduction](#1-introduction)
-2. [Prerequisites & Setup](#2-prerequisites--setup)
-3. [Your First TypeScript File](#3-your-first-typescript-file)
-4. [Basic Types](#4-basic-types)
-5. [Interfaces & Type Aliases](#5-interfaces--type-aliases)
-6. [Functions](#6-functions)
-7. [Arrays & Tuples](#7-arrays--tuples)
-8. [Enums](#8-enums)
-9. [Union & Intersection Types](#9-union--intersection-types)
-10. [Classes & OOP](#10-classes--oop)
-11. [Generics](#11-generics)
-12. [Type Narrowing & Guards](#12-type-narrowing--guards)
-13. [Utility Types](#13-utility-types)
-14. [Advanced Types](#14-advanced-types)
-15. [Modules](#15-modules)
-16. [Async/Await & Promises](#16-asyncawait--promises)
-17. [Working with the DOM](#17-working-with-the-dom)
-18. [tsconfig.json](#18-tsconfigjson)
-19. [Best Practices](#19-best-practices)
-20. [Full Example Project](#20-full-example-project)
-21. [Resources](#21-resources)
+1. [What is TypeScript?](#1-what-is-typescript)
+2. [Why TypeScript?](#2-why-typescript)
+3. [Installation](#3-installation)
+4. [First TypeScript Program](#4-first-typescript-program)
+5. [Variables and Types](#5-variables-and-types)
+6. [Primitive Types](#6-primitive-types)
+7. [Arrays](#7-arrays)
+8. [Tuples](#8-tuples)
+9. [Objects](#9-objects)
+10. [Type Aliases](#10-type-aliases)
+11. [Interfaces](#11-interfaces)
+12. [Union Types](#12-union-types)
+13. [Literal Types](#13-literal-types)
+14. [Functions](#14-functions)
+15. [Optional Parameters](#15-optional-parameters)
+16. [Default Parameters](#16-default-parameters)
+17. [Rest Parameters](#17-rest-parameters)
+18. [Enums](#18-enums)
+19. [any, unknown, never, void](#19-any-unknown-never-void)
+20. [Type Assertions](#20-type-assertions)
+21. [Type Narrowing](#21-type-narrowing)
+22. [Generics](#22-generics)
+23. [Generic Constraints](#23-generic-constraints)
+24. [Generic Interfaces](#24-generic-interfaces)
+25. [Generic Classes](#25-generic-classes)
+26. [Classes](#26-classes)
+27. [Access Modifiers](#27-access-modifiers)
+28. [Inheritance](#28-inheritance)
+29. [Abstract Classes](#29-abstract-classes)
+30. [Getters and Setters](#30-getters-and-setters)
+31. [Static Members](#31-static-members)
+32. [Modules](#32-modules)
+33. [Utility Types](#33-utility-types)
+34. [keyof](#34-keyof)
+35. [typeof](#35-typeof)
+36. [Indexed Access Types](#36-indexed-access-types)
+37. [Conditional Types](#37-conditional-types)
+38. [Mapped Types](#38-mapped-types)
+39. [Template Literal Types](#39-template-literal-types)
+40. [Discriminated Unions](#40-discriminated-unions)
+41. [Function Overloads](#41-function-overloads)
+42. [Type Predicates](#42-type-predicates)
+43. [Declaration Files](#43-declaration-files)
+44. [TypeScript with JavaScript](#44-typescript-with-javascript)
+45. [TypeScript with Node.js](#45-typescript-with-nodejs)
+46. [TypeScript with Express](#46-typescript-with-express)
+47. [TypeScript with React](#47-typescript-with-react)
+48. [Async/Await](#48-asyncawait)
+49. [Error Handling](#49-error-handling)
+50. [tsconfig.json](#50-tsconfigjson)
+51. [Strict Mode](#51-strict-mode)
+52. [Best Practices](#52-best-practices)
+53. [Common Mistakes](#53-common-mistakes)
+54. [Advanced Project Example](#54-advanced-project-example)
+55. [Learning Roadmap](#55-learning-roadmap)
 
 ---
 
-## 1. Introduction
+# 1. What is TypeScript?
 
-TypeScript is a strongly-typed superset of JavaScript developed by Microsoft. It adds **static type checking** on top of JavaScript, catching errors at compile time instead of at runtime, then compiles ("transpiles") down to plain JavaScript.
+## English
 
-**Key facts:**
-- Every valid JavaScript file is also valid TypeScript
-- Types are checked at compile time, then erased — they don't exist at runtime
-- Improves editor autocomplete, refactoring safety, and documentation
-- Compiles to plain JavaScript via the `tsc` compiler
+**TypeScript** is a programming language developed by Microsoft.
 
----
+It is a **superset of JavaScript**, meaning that JavaScript code can generally be used in TypeScript.
 
-## 2. Prerequisites & Setup
+TypeScript adds:
 
-- Solid JavaScript fundamentals
-- **Node.js** installed
-- A code editor: **VS Code** (has first-class TypeScript support built in)
+* Static typing
+* Interfaces
+* Generics
+* Type aliases
+* Advanced type manipulation
+* Better IDE support
+* Compile-time error checking
 
-```bash
-# Install TypeScript globally
-npm install -g typescript
+TypeScript code is compiled/transpiled into JavaScript.
 
-# Verify installation
-tsc --version
+```text
+TypeScript
+    ↓
+TypeScript Compiler
+    ↓
+JavaScript
+    ↓
+Browser / Node.js
 ```
 
-**Setting up a project:**
+## Khmer
 
-```bash
-mkdir my-ts-project
-cd my-ts-project
-npm init -y
-npm install typescript --save-dev
-npx tsc --init   # Creates a tsconfig.json file
-```
+**TypeScript** គឺជាភាសាសរសេរកម្មវិធីដែលបង្កើតដោយ Microsoft។
+
+វាជា **Superset របស់ JavaScript** មានន័យថា JavaScript ជាច្រើនអាចប្រើនៅក្នុង TypeScript បាន។
+
+TypeScript បន្ថែម៖
+
+* Static Typing
+* Interface
+* Generic
+* Type Alias
+* Advanced Type System
+* Error Checking មុនពេល Run
+* IDE Autocomplete ប្រសើរជាងមុន
 
 ---
 
-## 3. Your First TypeScript File
+# 2. Why TypeScript?
+
+## JavaScript
+
+```javascript
+function add(a, b) {
+  return a + b;
+}
+
+console.log(add(10, 20));
+```
+
+JavaScript មិនបង្ខំឱ្យយើងកំណត់ Type ទេ។
+
+## TypeScript
 
 ```typescript
-// hello.ts
-function greet(name: string): string {
-    return `Hello, ${name}!`;
+function add(a: number, b: number): number {
+  return a + b;
 }
 
-console.log(greet("Sophea"));
+console.log(add(10, 20));
 ```
+
+If we do this:
+
+```typescript
+add("10", 20);
+```
+
+TypeScript reports an error.
+
+### Benefits
+
+| Feature               |     JavaScript | TypeScript |
+| --------------------- | -------------: | ---------: |
+| Static Types          |              ❌ |          ✅ |
+| Interfaces            |              ❌ |          ✅ |
+| Generics              |              ❌ |          ✅ |
+| Compile-time checking |        Limited |          ✅ |
+| IDE support           |           Good |  Excellent |
+| Large projects        | More difficult |     Easier |
+
+## Khmer
+
+TypeScript មានប្រយោជន៍ខ្លាំងនៅពេល Project ធំ ព្រោះវាជួយរក Error មុនពេល Application Run។
+
+---
+
+# 3. Installation
+
+## Install TypeScript
 
 ```bash
-# Compile .ts to .js
-tsc hello.ts
-
-# This creates hello.js, then run it with Node
-node hello.js
-
-# Or run directly without a separate compile step (using ts-node)
-npm install -g ts-node
-ts-node hello.ts
+npm install -D typescript
 ```
 
-**What changed from JavaScript:** the `: string` after both `name` and the function's closing parenthesis are **type annotations** — they tell the compiler exactly what types are expected and returned.
+Check version:
 
----
+```bash
+npx tsc --version
+```
 
-## 4. Basic Types
+Initialize TypeScript:
 
-```typescript
-// Primitive types
-let age: number = 25;
-let price: number = 19.99;
-let username: string = "sophea_dev";
-let isActive: boolean = true;
+```bash
+npx tsc --init
+```
 
-// Arrays
-let scores: number[] = [90, 85, 78];
-let names: Array<string> = ["Dara", "Sophea"]; // Generic syntax, same meaning
+This creates:
 
-// Tuples — fixed-length array with known types at each position
-let coordinate: [number, number] = [10, 20];
-let entry: [string, number] = ["age", 25];
-
-// any — disables type checking (avoid when possible)
-let anything: any = "could be anything";
-anything = 42; // No error, but you lose all type safety
-
-// unknown — safer alternative to `any`, forces a type check before use
-let userInput: unknown = "hello";
-if (typeof userInput === "string") {
-    console.log(userInput.toUpperCase()); // OK, narrowed to string
-}
-
-// void — for functions that return nothing
-function logMessage(message: string): void {
-    console.log(message);
-}
-
-// null and undefined
-let empty: null = null;
-let notSet: undefined = undefined;
-
-// never — for functions that never return (always throw or loop forever)
-function throwError(message: string): never {
-    throw new Error(message);
-}
-
-// object
-let user: object = { name: "Sophea", age: 25 };
-
-// Type inference — TypeScript infers the type automatically when possible
-let inferred = "Hello"; // Inferred as `string`, no annotation needed
+```text
+tsconfig.json
 ```
 
 ---
 
-## 5. Interfaces & Type Aliases
+# 4. First TypeScript Program
+
+Create:
+
+```text
+src/
+└── index.ts
+```
+
+## `index.ts`
 
 ```typescript
-// Interface — describes the shape of an object
+const message: string = "Hello TypeScript";
+
+console.log(message);
+```
+
+Compile:
+
+```bash
+npx tsc
+```
+
+Run JavaScript:
+
+```bash
+node dist/index.js
+```
+
+---
+
+# 5. Variables and Types
+
+TypeScript allows us to specify the type of a variable.
+
+```typescript
+let username: string = "Heng";
+let age: number = 20;
+let isStudent: boolean = true;
+
+console.log(username);
+console.log(age);
+console.log(isStudent);
+```
+
+## Khmer
+
+```typescript
+let username: string = "Heng";
+```
+
+មានន័យថា `username` ត្រូវតែជា `string`។
+
+```typescript
+let age: number = 20;
+```
+
+`age` ត្រូវតែជា `number`។
+
+```typescript
+let isStudent: boolean = true;
+```
+
+`isStudent` ត្រូវតែជា `boolean`។
+
+---
+
+# 6. Primitive Types
+
+Common primitive types:
+
+```typescript
+let username: string = "Heng";
+
+let age: number = 20;
+
+let active: boolean = true;
+
+let nothing: null = null;
+
+let notDefined: undefined = undefined;
+
+let bigNumber: bigint = 100n;
+
+let uniqueId: symbol = Symbol("id");
+```
+
+---
+
+## String
+
+```typescript
+const firstName: string = "Heng";
+
+console.log(firstName);
+```
+
+---
+
+## Number
+
+```typescript
+const age: number = 21;
+
+const price: number = 19.99;
+
+console.log(age);
+console.log(price);
+```
+
+---
+
+## Boolean
+
+```typescript
+const isLoggedIn: boolean = true;
+
+if (isLoggedIn) {
+  console.log("Welcome");
+}
+```
+
+---
+
+# 7. Arrays
+
+## String Array
+
+```typescript
+const names: string[] = [
+  "Heng",
+  "Dara",
+  "Sokha"
+];
+
+console.log(names);
+```
+
+Another syntax:
+
+```typescript
+const names: Array<string> = [
+  "Heng",
+  "Dara",
+  "Sokha"
+];
+```
+
+## Number Array
+
+```typescript
+const numbers: number[] = [
+  10,
+  20,
+  30,
+  40
+];
+
+console.log(numbers);
+```
+
+## Mixed Array
+
+Use union types:
+
+```typescript
+const values: (string | number)[] = [
+  "Heng",
+  20,
+  "TypeScript",
+  100
+];
+```
+
+---
+
+# 8. Tuples
+
+A tuple defines a fixed number of elements and their types.
+
+```typescript
+const user: [string, number] = [
+  "Heng",
+  20
+];
+
+console.log(user[0]);
+console.log(user[1]);
+```
+
+The first element must be a string.
+
+The second element must be a number.
+
+## Khmer
+
+Tuple គឺជា Array ដែលយើងកំណត់ចំនួន និង Type របស់ Element តាមទីតាំង។
+
+```typescript
+const student: [string, number] = [
+  "Heng",
+  20
+];
+```
+
+មានន័យថា៖
+
+```text
+index 0 → string
+index 1 → number
+```
+
+---
+
+# 9. Objects
+
+```typescript
+const user: {
+  name: string;
+  age: number;
+  active: boolean;
+} = {
+  name: "Heng",
+  age: 20,
+  active: true
+};
+
+console.log(user.name);
+```
+
+A better approach for reusable objects is an interface or type alias.
+
+---
+
+# 10. Type Aliases
+
+A type alias allows us to create a custom type.
+
+```typescript
+type User = {
+  id: number;
+  name: string;
+  email: string;
+};
+
+const user: User = {
+  id: 1,
+  name: "Heng",
+  email: "heng@example.com"
+};
+
+console.log(user);
+```
+
+## Khmer
+
+`type` អាចប្រើសម្រាប់បង្កើត Type ផ្ទាល់ខ្លួន។
+
+```typescript
+type User = {
+  id: number;
+  name: string;
+  email: string;
+};
+```
+
+បន្ទាប់មកយើងអាចប្រើ:
+
+```typescript
+const user: User = {
+  id: 1,
+  name: "Heng",
+  email: "heng@example.com"
+};
+```
+
+---
+
+# 11. Interfaces
+
+Interfaces are commonly used to describe object structures.
+
+```typescript
 interface User {
-    id: number;
-    name: string;
-    email: string;
-    isAdmin?: boolean;      // Optional property (may be undefined)
-    readonly createdAt: Date; // Cannot be reassigned after creation
+  id: number;
+  name: string;
+  email: string;
 }
 
 const user: User = {
-    id: 1,
-    name: "Sophea",
-    email: "sophea@example.com",
-    createdAt: new Date()
-};
-
-// user.createdAt = new Date(); // Error — readonly property
-
-// Extending interfaces
-interface Admin extends User {
-    permissions: string[];
-}
-
-const admin: Admin = {
-    id: 2,
-    name: "Dara",
-    email: "dara@example.com",
-    createdAt: new Date(),
-    permissions: ["read", "write", "delete"]
-};
-
-// Type aliases — similar to interfaces, but more flexible (can alias any type)
-type ID = number | string;
-type Point = { x: number; y: number };
-
-// Function type using an interface
-interface MathOperation {
-    (a: number, b: number): number;
-}
-
-const add: MathOperation = (a, b) => a + b;
-
-// Index signatures — for objects with dynamic keys
-interface StringDictionary {
-    [key: string]: string;
-}
-
-const translations: StringDictionary = {
-    hello: "Sousdey",
-    goodbye: "Lea Heuy"
+  id: 1,
+  name: "Heng",
+  email: "heng@example.com"
 };
 ```
 
-**Interface vs type alias:** Use `interface` for defining object shapes that might be extended later; use `type` for unions, tuples, or more complex compositions. Both are valid — many teams pick one convention and stick to it.
-
----
-
-## 6. Functions
-
-```typescript
-// Basic typed function
-function multiply(a: number, b: number): number {
-    return a * b;
-}
-
-// Arrow function with types
-const divide = (a: number, b: number): number => a / b;
-
-// Optional parameters (must come after required ones)
-function greet(name: string, greeting?: string): string {
-    return `${greeting ?? "Hello"}, ${name}!`;
-}
-
-// Default parameters
-function createUser(name: string, role: string = "user"): object {
-    return { name, role };
-}
-
-// Rest parameters
-function sum(...numbers: number[]): number {
-    return numbers.reduce((total, n) => total + n, 0);
-}
-
-// Function overloads — multiple signatures for the same function
-function combine(a: string, b: string): string;
-function combine(a: number, b: number): number;
-function combine(a: any, b: any): any {
-    return a + b;
-}
-
-console.log(combine("Hello, ", "World")); // string overload
-console.log(combine(5, 10));               // number overload
-
-// Typed callback parameters
-function processArray(arr: number[], callback: (item: number) => void): void {
-    arr.forEach(callback);
-}
-
-processArray([1, 2, 3], (n) => console.log(n * 2));
-```
-
----
-
-## 7. Arrays & Tuples
-
-```typescript
-// Typed arrays
-let numbers: number[] = [1, 2, 3];
-let matrix: number[][] = [[1, 2], [3, 4]];
-
-// readonly arrays — cannot be mutated
-let fixedList: readonly number[] = [1, 2, 3];
-// fixedList.push(4); // Error — push doesn't exist on a readonly array
-
-// Tuples with named labels (improves readability)
-type HttpResponse = [status: number, message: string];
-const response: HttpResponse = [200, "OK"];
-
-// Tuples with optional elements
-type Coordinate3D = [number, number, number?];
-const point2D: Coordinate3D = [10, 20];
-const point3D: Coordinate3D = [10, 20, 30];
-
-// Tuples with rest elements
-type StringNumberBooleans = [string, number, ...boolean[]];
-const data: StringNumberBooleans = ["hello", 42, true, false, true];
-```
-
----
-
-## 8. Enums
-
-```typescript
-// Numeric enum (values auto-increment starting from 0)
-enum Direction {
-    Up,      // 0
-    Down,    // 1
-    Left,    // 2
-    Right    // 3
-}
-
-let move: Direction = Direction.Up;
-console.log(move); // 0
-console.log(Direction[0]); // "Up" — reverse mapping
-
-// String enum (more readable when debugging/logging)
-enum Status {
-    Pending = "PENDING",
-    Approved = "APPROVED",
-    Rejected = "REJECTED"
-}
-
-function checkStatus(status: Status): string {
-    return `Current status: ${status}`;
-}
-
-console.log(checkStatus(Status.Approved)); // "Current status: APPROVED"
-
-// const enum — inlined at compile time for better performance, no runtime object
-const enum LogLevel {
-    Info,
-    Warning,
-    Error
-}
-
-// Alternative modern approach: "as const" object (often preferred over enums)
-const Colors = {
-    Red: "RED",
-    Green: "GREEN",
-    Blue: "BLUE"
-} as const;
-
-type Color = typeof Colors[keyof typeof Colors]; // "RED" | "GREEN" | "BLUE"
-```
-
----
-
-## 9. Union & Intersection Types
-
-```typescript
-// Union types — a value can be one of several types
-type ID = number | string;
-
-function printId(id: ID): void {
-    console.log(`ID: ${id}`);
-}
-
-printId(101);
-printId("abc-123");
-
-// Union of literal types (very useful for constrained options)
-type Direction = "north" | "south" | "east" | "west";
-
-function move(direction: Direction): void {
-    console.log(`Moving ${direction}`);
-}
-
-move("north"); // OK
-// move("up");  // Error — not a valid Direction
-
-// Intersection types — combine multiple types into one
-interface Named {
-    name: string;
-}
-
-interface Aged {
-    age: number;
-}
-
-type Person = Named & Aged; // Must have BOTH name and age
-
-const person: Person = { name: "Sophea", age: 25 };
-
-// Union of object types (discriminated union — very powerful pattern)
-interface Circle {
-    kind: "circle";
-    radius: number;
-}
-
-interface Square {
-    kind: "square";
-    sideLength: number;
-}
-
-type Shape = Circle | Square;
-
-function getArea(shape: Shape): number {
-    switch (shape.kind) {
-        case "circle":
-            return Math.PI * shape.radius ** 2; // TS knows this is a Circle here
-        case "square":
-            return shape.sideLength ** 2;         // TS knows this is a Square here
-    }
-}
-```
-
----
-
-## 10. Classes & OOP
-
-```typescript
-class Animal {
-    // Access modifiers: public (default), private, protected
-    protected name: string;
-    private energy: number = 100;
-    readonly species: string;
-
-    constructor(name: string, species: string) {
-        this.name = name;
-        this.species = species;
-    }
-
-    makeSound(): string {
-        return `${this.name} makes a sound`;
-    }
-
-    protected rest(): void {
-        this.energy = 100;
-    }
-}
-
-class Dog extends Animal {
-    private breed: string;
-
-    constructor(name: string, breed: string) {
-        super(name, "Canine"); // Call the parent constructor
-        this.breed = breed;
-    }
-
-    // Override the parent method
-    override makeSound(): string {
-        return `${this.name} barks! (${this.breed})`;
-    }
-
-    fetch(): string {
-        return `${this.name} fetches the ball!`;
-    }
-}
-
-const dog = new Dog("Rex", "Golden Retriever");
-console.log(dog.makeSound()); // "Rex barks! (Golden Retriever)"
-
-// Shorthand constructor properties (very common in modern TS)
-class Point {
-    constructor(
-        public x: number,
-        public y: number,
-        private label: string = "point"
-    ) {} // No need to manually assign this.x = x, etc.
-
-    toString(): string {
-        return `${this.label}(${this.x}, ${this.y})`;
-    }
-}
-
-const p = new Point(10, 20);
-console.log(p.toString()); // "point(10, 20)"
-
-// Implementing an interface with a class
-interface Playable {
-    play(): void;
-}
-
-class MusicPlayer implements Playable {
-    play(): void {
-        console.log("Playing music...");
-    }
-}
-
-// Abstract classes
-abstract class Shape {
-    abstract getArea(): number; // Must be implemented by subclasses
-
-    describe(): string {
-        return `This shape has an area of ${this.getArea()}`;
-    }
-}
-
-class Rectangle extends Shape {
-    constructor(private width: number, private height: number) {
-        super();
-    }
-
-    getArea(): number {
-        return this.width * this.height;
-    }
-}
-
-const rect = new Rectangle(10, 5);
-console.log(rect.describe()); // "This shape has an area of 50"
-
-// Static members
-class Counter {
-    static count: number = 0;
-
-    static increment(): number {
-        return ++Counter.count;
-    }
-}
-
-console.log(Counter.increment()); // 1
-console.log(Counter.increment()); // 2
-```
-
----
-
-## 11. Generics
-
-```typescript
-// A generic function — works with any type, decided when called
-function identity<T>(value: T): T {
-    return value;
-}
-
-const num = identity<number>(42);      // Explicit type argument
-const str = identity("Hello");          // Inferred as string
-
-// Generic interfaces
-interface Box<T> {
-    contents: T;
-}
-
-const stringBox: Box<string> = { contents: "Hello" };
-const numberBox: Box<number> = { contents: 42 };
-
-// Generic classes
-class Stack<T> {
-    private items: T[] = [];
-
-    push(item: T): void {
-        this.items.push(item);
-    }
-
-    pop(): T | undefined {
-        return this.items.pop();
-    }
-
-    peek(): T | undefined {
-        return this.items[this.items.length - 1];
-    }
-
-    get isEmpty(): boolean {
-        return this.items.length === 0;
-    }
-}
-
-const numberStack = new Stack<number>();
-numberStack.push(1);
-numberStack.push(2);
-console.log(numberStack.pop()); // 2
-
-// Generic constraints — restrict T to types that have certain properties
-interface HasLength {
-    length: number;
-}
-
-function logLength<T extends HasLength>(item: T): void {
-    console.log(`Length: ${item.length}`);
-}
-
-logLength("Hello");        // OK — strings have .length
-logLength([1, 2, 3]);      // OK — arrays have .length
-// logLength(42);           // Error — numbers don't have .length
-
-// Multiple type parameters
-function mergeObjects<T, U>(a: T, b: U): T & U {
-    return { ...a, ...b };
-}
-
-const merged = mergeObjects({ name: "Sophea" }, { age: 25 });
-// merged is typed as { name: string } & { age: number }
-
-// Default generic type parameters
-interface ApiResponse<T = unknown> {
-    data: T;
-    status: number;
-}
-
-const response: ApiResponse<string[]> = { data: ["a", "b"], status: 200 };
-```
-
----
-
-## 12. Type Narrowing & Guards
-
-```typescript
-// typeof narrowing
-function printValue(value: string | number): void {
-    if (typeof value === "string") {
-        console.log(value.toUpperCase()); // TS knows it's a string here
-    } else {
-        console.log(value.toFixed(2));     // TS knows it's a number here
-    }
-}
-
-// Truthiness narrowing
-function printName(name: string | null): void {
-    if (name) {
-        console.log(name.toUpperCase()); // name is narrowed to `string`
-    } else {
-        console.log("No name provided");
-    }
-}
-
-// instanceof narrowing
-class Cat {
-    meow(): void { console.log("Meow!"); }
-}
-class Dog {
-    bark(): void { console.log("Woof!"); }
-}
-
-function makeSound(animal: Cat | Dog): void {
-    if (animal instanceof Cat) {
-        animal.meow();
-    } else {
-        animal.bark();
-    }
-}
-
-// "in" operator narrowing
-interface Fish { swim(): void; }
-interface Bird { fly(): void; }
-
-function move(animal: Fish | Bird): void {
-    if ("swim" in animal) {
-        animal.swim();
-    } else {
-        animal.fly();
-    }
-}
-
-// Custom type guard functions (using "is")
-interface Car { drive(): void; }
-interface Boat { sail(): void; }
-
-function isCar(vehicle: Car | Boat): vehicle is Car {
-    return (vehicle as Car).drive !== undefined;
-}
-
-function operate(vehicle: Car | Boat): void {
-    if (isCar(vehicle)) {
-        vehicle.drive(); // Narrowed to Car
-    } else {
-        vehicle.sail();  // Narrowed to Boat
-    }
-}
-
-// Non-null assertion operator (use sparingly — you're telling TS "trust me")
-function getLength(str: string | null): number {
-    return str!.length; // Asserts str is not null (risky if wrong!)
-}
-```
-
----
-
-## 13. Utility Types
-
-TypeScript ships with built-in utility types for common transformations:
+## Optional Properties
 
 ```typescript
 interface User {
-    id: number;
-    name: string;
-    email: string;
-    password: string;
+  id: number;
+  name: string;
+  email?: string;
 }
 
-// Partial<T> — makes all properties optional
-type UserUpdate = Partial<User>;
-const update: UserUpdate = { name: "New Name" }; // Only some fields required
-
-// Required<T> — makes all properties required (opposite of Partial)
-interface Config {
-    debug?: boolean;
-}
-type FullConfig = Required<Config>; // debug is now mandatory
-
-// Readonly<T> — makes all properties readonly
-type ImmutableUser = Readonly<User>;
-
-// Pick<T, K> — select a subset of properties
-type PublicUser = Pick<User, "id" | "name" | "email">; // Excludes password
-
-// Omit<T, K> — exclude specific properties
-type SafeUser = Omit<User, "password">; // Same result as Pick above, different approach
-
-// Record<K, T> — build an object type with specific keys and value type
-type UserRoles = Record<string, "admin" | "editor" | "viewer">;
-const roles: UserRoles = {
-    sophea: "admin",
-    dara: "editor"
+const user: User = {
+  id: 1,
+  name: "Heng"
 };
-
-// Exclude<T, U> / Extract<T, U> — filter union types
-type AllStatus = "pending" | "approved" | "rejected" | "cancelled";
-type ActiveStatus = Exclude<AllStatus, "cancelled">; // "pending" | "approved" | "rejected"
-type FinalStatus = Extract<AllStatus, "approved" | "rejected">; // "approved" | "rejected"
-
-// ReturnType<T> — extract a function's return type
-function createUser() {
-    return { id: 1, name: "Sophea" };
-}
-type NewUser = ReturnType<typeof createUser>; // { id: number; name: string }
-
-// Parameters<T> — extract a function's parameter types as a tuple
-function greet(name: string, age: number): void {}
-type GreetParams = Parameters<typeof greet>; // [string, number]
-
-// NonNullable<T> — remove null and undefined from a type
-type MaybeString = string | null | undefined;
-type DefiniteString = NonNullable<MaybeString>; // string
 ```
 
----
+`email?` means the property is optional.
 
-## 14. Advanced Types
+## Readonly
 
 ```typescript
-// Mapped types — build a new type by transforming each property of another
-type Optional<T> = {
-    [K in keyof T]?: T[K];
-};
-
 interface Product {
-    name: string;
-    price: number;
+  readonly id: number;
+  name: string;
+  price: number;
 }
 
-type OptionalProduct = Optional<Product>; // Same effect as Partial<Product>
-
-// Conditional types — types that depend on a condition
-type IsString<T> = T extends string ? true : false;
-type A = IsString<"hello">; // true
-type B = IsString<42>;       // false
-
-// Extracting types conditionally
-type ElementType<T> = T extends (infer U)[] ? U : T;
-type Item = ElementType<string[]>; // string
-
-// Template literal types — build string types from patterns
-type EventName = "click" | "hover" | "focus";
-type HandlerName = `on${Capitalize<EventName>}`; // "onClick" | "onHover" | "onFocus"
-
-// Combining mapped + template literal types
-type EventHandlers = {
-    [E in EventName as `on${Capitalize<E>}`]: () => void;
+const product: Product = {
+  id: 1,
+  name: "Laptop",
+  price: 1000
 };
-// Result: { onClick: () => void; onHover: () => void; onFocus: () => void }
 
-// keyof operator — get the union of an object's keys
-interface Settings {
-    theme: string;
-    fontSize: number;
-}
-type SettingsKey = keyof Settings; // "theme" | "fontSize"
+product.name = "Gaming Laptop";
 
-// typeof operator (in type context) — get the type of a value
-const config = { debug: true, retries: 3 };
-type ConfigType = typeof config; // { debug: boolean; retries: number }
+// Error:
+// product.id = 2;
 ```
 
 ---
 
-## 15. Modules
+# 12. Union Types
+
+A union allows a value to have multiple possible types.
 
 ```typescript
-// mathUtils.ts — named exports
-export function add(a: number, b: number): number {
-    return a + b;
-}
+let id: string | number;
 
-export const PI = 3.14159;
+id = 100;
 
-export interface Point {
-    x: number;
-    y: number;
-}
+id = "ABC100";
 ```
 
+Function example:
+
 ```typescript
-// user.ts — default export
-export default class User {
-    constructor(public name: string) {}
+function printId(id: string | number): void {
+  console.log(id);
 }
+
+printId(100);
+printId("ABC100");
 ```
 
+## Khmer
+
+Union Type មានន័យថា Variable មួយអាចទទួល Type ច្រើន។
+
 ```typescript
-// main.ts — importing
-import { add, PI, Point } from "./mathUtils";
-import User from "./user"; // Default import
+let id: string | number;
+```
 
-console.log(add(2, 3)); // 5
-const user = new User("Sophea");
+មានន័យថា `id` អាចជា:
 
-// Importing everything as a namespace
-import * as MathUtils from "./mathUtils";
-console.log(MathUtils.add(1, 2));
-
-// Type-only imports (explicitly imports only for type-checking, removed at compile time)
-import type { Point as PointType } from "./mathUtils";
+```text
+string
+OR
+number
 ```
 
 ---
 
-## 16. Async/Await & Promises
+# 13. Literal Types
+
+Literal types restrict a value to specific values.
 
 ```typescript
-// Typed Promises
-function fetchUser(id: number): Promise<{ id: number; name: string }> {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            if (id > 0) {
-                resolve({ id, name: "Sophea" });
-            } else {
-                reject(new Error("Invalid user ID"));
-            }
-        }, 1000);
-    });
+let status: "success" | "error" | "loading";
+
+status = "success";
+
+status = "error";
+
+// Error:
+// status = "hello";
+```
+
+Useful for states:
+
+```typescript
+type Status =
+  | "pending"
+  | "approved"
+  | "rejected";
+
+function updateStatus(status: Status): void {
+  console.log(`Status: ${status}`);
 }
 
-// async/await with typed return values
-async function getUser(id: number): Promise<void> {
-    try {
-        const user = await fetchUser(id);
-        console.log(user.name);
-    } catch (error) {
-        if (error instanceof Error) {
-            console.error(error.message);
-        }
+updateStatus("approved");
+```
+
+---
+
+# 14. Functions
+
+## Basic Function
+
+```typescript
+function add(
+  a: number,
+  b: number
+): number {
+  return a + b;
+}
+
+const result = add(10, 20);
+
+console.log(result);
+```
+
+## Void
+
+If a function does not return a value:
+
+```typescript
+function greet(name: string): void {
+  console.log(`Hello ${name}`);
+}
+
+greet("Heng");
+```
+
+## Arrow Function
+
+```typescript
+const multiply = (
+  a: number,
+  b: number
+): number => {
+  return a * b;
+};
+
+console.log(multiply(5, 10));
+```
+
+---
+
+# 15. Optional Parameters
+
+Use `?`.
+
+```typescript
+function greet(
+  name: string,
+  age?: number
+): void {
+  if (age !== undefined) {
+    console.log(
+      `Hello ${name}, age ${age}`
+    );
+  } else {
+    console.log(`Hello ${name}`);
+  }
+}
+
+greet("Heng");
+
+greet("Heng", 20);
+```
+
+---
+
+# 16. Default Parameters
+
+```typescript
+function greet(
+  name: string,
+  language: string = "English"
+): void {
+  console.log(
+    `Hello ${name}, language: ${language}`
+  );
+}
+
+greet("Heng");
+
+greet("Heng", "Khmer");
+```
+
+---
+
+# 17. Rest Parameters
+
+Rest parameters allow multiple values.
+
+```typescript
+function sum(...numbers: number[]): number {
+  return numbers.reduce(
+    (total, number) => total + number,
+    0
+  );
+}
+
+console.log(sum(10, 20));
+
+console.log(sum(10, 20, 30, 40));
+```
+
+---
+
+# 18. Enums
+
+Enums allow us to define named constants.
+
+```typescript
+enum Role {
+  ADMIN = "ADMIN",
+  USER = "USER",
+  GUEST = "GUEST"
+}
+
+const role: Role = Role.ADMIN;
+
+console.log(role);
+```
+
+A common alternative is a union:
+
+```typescript
+type Role =
+  | "ADMIN"
+  | "USER"
+  | "GUEST";
+
+const role: Role = "ADMIN";
+```
+
+For many modern TypeScript projects, union types are often simpler when runtime enum behavior is not needed.
+
+---
+
+# 19. any, unknown, never, void
+
+## `any`
+
+```typescript
+let value: any = 10;
+
+value = "Hello";
+
+value = true;
+
+value = {
+  name: "Heng"
+};
+```
+
+`any` disables much of TypeScript's type checking.
+
+### Avoid unnecessary `any`.
+
+---
+
+## `unknown`
+
+`unknown` is safer than `any`.
+
+```typescript
+let value: unknown = "Hello";
+
+if (typeof value === "string") {
+  console.log(value.toUpperCase());
+}
+```
+
+You must check the type before using the value.
+
+---
+
+## `void`
+
+Used when a function doesn't return a value.
+
+```typescript
+function logMessage(
+  message: string
+): void {
+  console.log(message);
+}
+```
+
+---
+
+## `never`
+
+Used for functions that never successfully finish.
+
+```typescript
+function throwError(
+  message: string
+): never {
+  throw new Error(message);
+}
+```
+
+Another example:
+
+```typescript
+function infiniteLoop(): never {
+  while (true) {
+    console.log("Running...");
+  }
+}
+```
+
+---
+
+# 20. Type Assertions
+
+Type assertions tell TypeScript how you want to treat a value.
+
+```typescript
+const value: unknown = "Hello TypeScript";
+
+const message = value as string;
+
+console.log(message.toUpperCase());
+```
+
+Alternative syntax:
+
+```typescript
+const message =
+  <string>value;
+```
+
+The `as` syntax is generally preferred, especially in TSX/React projects.
+
+### Important
+
+Type assertions do **not** convert the runtime value.
+
+This:
+
+```typescript
+const value = "100" as unknown as number;
+```
+
+does not actually convert `"100"` into `100`.
+
+---
+
+# 21. Type Narrowing
+
+Type narrowing allows TypeScript to determine a more specific type.
+
+## `typeof`
+
+```typescript
+function printValue(
+  value: string | number
+): void {
+  if (typeof value === "string") {
+    console.log(
+      value.toUpperCase()
+    );
+  } else {
+    console.log(
+      value.toFixed(2)
+    );
+  }
+}
+
+printValue("hello");
+
+printValue(100);
+```
+
+## `Array.isArray`
+
+```typescript
+function printData(
+  value: string | string[]
+): void {
+  if (Array.isArray(value)) {
+    console.log(value.join(", "));
+  } else {
+    console.log(value);
+  }
+}
+
+printData("Hello");
+
+printData([
+  "HTML",
+  "CSS",
+  "TypeScript"
+]);
+```
+
+---
+
+# 22. Generics
+
+Generics allow reusable and type-safe code.
+
+## Basic Generic Function
+
+```typescript
+function identity<T>(
+  value: T
+): T {
+  return value;
+}
+
+const numberValue =
+  identity<number>(100);
+
+const stringValue =
+  identity<string>("Hello");
+
+console.log(numberValue);
+console.log(stringValue);
+```
+
+TypeScript can often infer the type:
+
+```typescript
+const numberValue = identity(100);
+
+const stringValue = identity("Hello");
+```
+
+---
+
+# 23. Generic Constraints
+
+Use `extends` to restrict generic types.
+
+```typescript
+function getLength<T extends { length: number }>(
+  value: T
+): number {
+  return value.length;
+}
+
+console.log(
+  getLength("Hello")
+);
+
+console.log(
+  getLength([1, 2, 3])
+);
+```
+
+This works because both strings and arrays have a `length` property.
+
+---
+
+# 24. Generic Interfaces
+
+```typescript
+interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+  message: string;
+}
+
+interface User {
+  id: number;
+  name: string;
+}
+
+const response: ApiResponse<User> = {
+  success: true,
+  data: {
+    id: 1,
+    name: "Heng"
+  },
+  message: "Success"
+};
+
+console.log(response.data.name);
+```
+
+---
+
+# 25. Generic Classes
+
+```typescript
+class Storage<T> {
+  private items: T[] = [];
+
+  add(item: T): void {
+    this.items.push(item);
+  }
+
+  getAll(): T[] {
+    return this.items;
+  }
+}
+
+const userStorage =
+  new Storage<User>();
+
+userStorage.add({
+  id: 1,
+  name: "Heng"
+});
+
+console.log(
+  userStorage.getAll()
+);
+```
+
+---
+
+# 26. Classes
+
+```typescript
+class User {
+  name: string;
+  age: number;
+
+  constructor(
+    name: string,
+    age: number
+  ) {
+    this.name = name;
+    this.age = age;
+  }
+
+  greet(): void {
+    console.log(
+      `Hello, my name is ${this.name}`
+    );
+  }
+}
+
+const user = new User(
+  "Heng",
+  20
+);
+
+user.greet();
+```
+
+---
+
+# 27. Access Modifiers
+
+TypeScript provides:
+
+* `public`
+* `private`
+* `protected`
+
+## Public
+
+```typescript
+class User {
+  public name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+}
+
+const user = new User("Heng");
+
+console.log(user.name);
+```
+
+## Private
+
+```typescript
+class BankAccount {
+  private balance: number;
+
+  constructor(balance: number) {
+    this.balance = balance;
+  }
+
+  getBalance(): number {
+    return this.balance;
+  }
+}
+
+const account =
+  new BankAccount(1000);
+
+console.log(
+  account.getBalance()
+);
+
+// Error:
+// console.log(account.balance);
+```
+
+## Protected
+
+```typescript
+class Animal {
+  protected name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+}
+
+class Dog extends Animal {
+  bark(): void {
+    console.log(
+      `${this.name} says Woof!`
+    );
+  }
+}
+
+const dog = new Dog("Buddy");
+
+dog.bark();
+```
+
+---
+
+# 28. Inheritance
+
+```typescript
+class Animal {
+  constructor(
+    public name: string
+  ) {}
+
+  move(): void {
+    console.log(
+      `${this.name} is moving`
+    );
+  }
+}
+
+class Dog extends Animal {
+  bark(): void {
+    console.log(
+      `${this.name} says Woof!`
+    );
+  }
+}
+
+const dog = new Dog("Buddy");
+
+dog.move();
+
+dog.bark();
+```
+
+---
+
+# 29. Abstract Classes
+
+An abstract class cannot be instantiated directly.
+
+```typescript
+abstract class Animal {
+  constructor(
+    public name: string
+  ) {}
+
+  abstract makeSound(): void;
+
+  move(): void {
+    console.log(
+      `${this.name} is moving`
+    );
+  }
+}
+
+class Dog extends Animal {
+  makeSound(): void {
+    console.log("Woof!");
+  }
+}
+
+const dog = new Dog("Buddy");
+
+dog.move();
+
+dog.makeSound();
+```
+
+---
+
+# 30. Getters and Setters
+
+```typescript
+class User {
+  private _name: string;
+
+  constructor(name: string) {
+    this._name = name;
+  }
+
+  get name(): string {
+    return this._name;
+  }
+
+  set name(value: string) {
+    if (value.length < 3) {
+      throw new Error(
+        "Name must contain at least 3 characters"
+      );
     }
+
+    this._name = value;
+  }
 }
 
-// Typed fetch wrapper (common real-world pattern)
-interface ApiUser {
-    id: number;
-    name: string;
-    email: string;
+const user = new User("Heng");
+
+console.log(user.name);
+
+user.name = "Dara";
+
+console.log(user.name);
+```
+
+---
+
+# 31. Static Members
+
+Static members belong to the class rather than an instance.
+
+```typescript
+class MathUtils {
+  static add(
+    a: number,
+    b: number
+  ): number {
+    return a + b;
+  }
 }
 
-async function getUserFromApi(id: number): Promise<ApiUser> {
-    const response = await fetch(`https://api.example.com/users/${id}`);
+console.log(
+  MathUtils.add(10, 20)
+);
+```
+
+No object is required.
+
+---
+
+# 32. Modules
+
+Modules allow us to split code into multiple files.
+
+## `math.ts`
+
+```typescript
+export function add(
+  a: number,
+  b: number
+): number {
+  return a + b;
+}
+
+export function multiply(
+  a: number,
+  b: number
+): number {
+  return a * b;
+}
+```
+
+## `index.ts`
+
+```typescript
+import {
+  add,
+  multiply
+} from "./math";
+
+console.log(
+  add(10, 20)
+);
+
+console.log(
+  multiply(10, 20)
+);
+```
+
+---
+
+# 33. Utility Types
+
+TypeScript provides many built-in utility types.
+
+Common ones:
+
+```text
+Partial
+Required
+Readonly
+Pick
+Omit
+Record
+Exclude
+Extract
+NonNullable
+ReturnType
+Parameters
+Awaited
+```
+
+---
+
+## Partial
+
+Makes all properties optional.
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+const updateUser: Partial<User> = {
+  name: "Dara"
+};
+```
+
+---
+
+## Required
+
+Makes all properties required.
+
+```typescript
+interface User {
+  id?: number;
+  name?: string;
+}
+
+const user: Required<User> = {
+  id: 1,
+  name: "Heng"
+};
+```
+
+---
+
+## Readonly
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+}
+
+const user: Readonly<User> = {
+  id: 1,
+  name: "Heng"
+};
+
+// Error:
+// user.name = "Dara";
+```
+
+---
+
+## Pick
+
+Select specific properties.
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  password: string;
+}
+
+type UserPreview =
+  Pick<User, "id" | "name">;
+
+const user: UserPreview = {
+  id: 1,
+  name: "Heng"
+};
+```
+
+---
+
+## Omit
+
+Remove specific properties.
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  password: string;
+}
+
+type PublicUser =
+  Omit<User, "password">;
+
+const user: PublicUser = {
+  id: 1,
+  name: "Heng",
+  email: "heng@example.com"
+};
+```
+
+---
+
+## Record
+
+```typescript
+type UserRoles =
+  Record<
+    string,
+    "ADMIN" | "USER"
+  >;
+
+const roles: UserRoles = {
+  heng: "ADMIN",
+  dara: "USER"
+};
+```
+
+---
+
+# 34. keyof
+
+`keyof` creates a union of an object's keys.
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+type UserKey = keyof User;
+```
+
+The result is:
+
+```typescript
+"id" | "name" | "email"
+```
+
+Example:
+
+```typescript
+function getProperty<
+  T,
+  K extends keyof T
+>(
+  object: T,
+  key: K
+): T[K] {
+  return object[key];
+}
+
+const user: User = {
+  id: 1,
+  name: "Heng",
+  email: "heng@example.com"
+};
+
+console.log(
+  getProperty(user, "name")
+);
+
+console.log(
+  getProperty(user, "email")
+);
+```
+
+---
+
+# 35. typeof
+
+`typeof` can be used in a type position.
+
+```typescript
+const user = {
+  id: 1,
+  name: "Heng",
+  active: true
+};
+
+type User = typeof user;
+```
+
+Now `User` becomes equivalent to:
+
+```typescript
+type User = {
+  id: number;
+  name: string;
+  active: boolean;
+};
+```
+
+---
+
+# 36. Indexed Access Types
+
+Indexed access types allow us to access a property's type.
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+type UserName =
+  User["name"];
+```
+
+`UserName` is:
+
+```typescript
+string
+```
+
+Multiple properties:
+
+```typescript
+type UserData =
+  User["name" | "email"];
+```
+
+Result:
+
+```typescript
+string
+```
+
+---
+
+# 37. Conditional Types
+
+Conditional types work like type-level `if`.
+
+```typescript
+type IsString<T> =
+  T extends string
+    ? true
+    : false;
+
+type A = IsString<string>;
+
+type B = IsString<number>;
+```
+
+Result:
+
+```text
+A → true
+B → false
+```
+
+Another example:
+
+```typescript
+type Message<T> =
+  T extends string
+    ? "String value"
+    : "Non-string value";
+
+type A = Message<string>;
+
+type B = Message<number>;
+```
+
+---
+
+# 38. Mapped Types
+
+Mapped types allow us to transform existing types.
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+type OptionalUser = {
+  [K in keyof User]?: User[K];
+};
+```
+
+Equivalent to:
+
+```typescript
+type OptionalUser = {
+  id?: number;
+  name?: string;
+  email?: string;
+};
+```
+
+A readonly mapped type:
+
+```typescript
+type ReadonlyUser = {
+  readonly [K in keyof User]: User[K];
+};
+```
+
+---
+
+# 39. Template Literal Types
+
+Template literal types allow us to create string patterns.
+
+```typescript
+type Direction =
+  "top" |
+  "bottom" |
+  "left" |
+  "right";
+
+type Margin =
+  `margin-${Direction}`;
+```
+
+Possible values:
+
+```text
+margin-top
+margin-bottom
+margin-left
+margin-right
+```
+
+Another example:
+
+```typescript
+type EventName =
+  "click" |
+  "change" |
+  "submit";
+
+type HandlerName =
+  `on${Capitalize<EventName>}`;
+```
+
+Result:
+
+```text
+onClick
+onChange
+onSubmit
+```
+
+---
+
+# 40. Discriminated Unions
+
+Discriminated unions are very useful for state management and API responses.
+
+```typescript
+type SuccessResponse = {
+  status: "success";
+  data: string;
+};
+
+type ErrorResponse = {
+  status: "error";
+  message: string;
+};
+
+type ApiResponse =
+  | SuccessResponse
+  | ErrorResponse;
+
+function handleResponse(
+  response: ApiResponse
+): void {
+  if (response.status === "success") {
+    console.log(response.data);
+  } else {
+    console.log(response.message);
+  }
+}
+```
+
+---
+
+# 41. Function Overloads
+
+Function overloads allow a function to have multiple call signatures.
+
+```typescript
+function format(value: string): string;
+function format(value: number): string;
+
+function format(
+  value: string | number
+): string {
+  if (typeof value === "string") {
+    return value.toUpperCase();
+  }
+
+  return value.toFixed(2);
+}
+
+console.log(
+  format("hello")
+);
+
+console.log(
+  format(100)
+);
+```
+
+---
+
+# 42. Type Predicates
+
+A type predicate tells TypeScript that a value is a specific type.
+
+```typescript
+interface User {
+  name: string;
+}
+
+function isUser(
+  value: unknown
+): value is User {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "name" in value &&
+    typeof (value as { name: unknown }).name === "string"
+  );
+}
+
+const value: unknown = {
+  name: "Heng"
+};
+
+if (isUser(value)) {
+  console.log(value.name);
+}
+```
+
+The important part is:
+
+```typescript
+value is User
+```
+
+---
+
+# 43. Declaration Files
+
+Declaration files usually use:
+
+```text
+.d.ts
+```
+
+Example:
+
+```typescript
+// global.d.ts
+
+declare const API_URL: string;
+```
+
+Then TypeScript knows:
+
+```typescript
+console.log(API_URL);
+```
+
+Declaration files are commonly used when TypeScript needs type information for JavaScript libraries or other existing code.
+
+---
+
+# 44. TypeScript with JavaScript
+
+You can gradually migrate JavaScript projects to TypeScript.
+
+Example JavaScript:
+
+```javascript
+function add(a, b) {
+  return a + b;
+}
+```
+
+TypeScript:
+
+```typescript
+function add(
+  a: number,
+  b: number
+): number {
+  return a + b;
+}
+```
+
+A common migration approach:
+
+```text
+JavaScript Project
+       ↓
+Add TypeScript
+       ↓
+Rename files gradually
+       ↓
+Add types
+       ↓
+Enable strict checking
+       ↓
+Remove remaining JS
+```
+
+---
+
+# 45. TypeScript with Node.js
+
+Example project:
+
+```text
+my-api/
+├── src/
+│   └── index.ts
+├── package.json
+└── tsconfig.json
+```
+
+Install:
+
+```bash
+npm install -D typescript @types/node
+```
+
+Initialize:
+
+```bash
+npx tsc --init
+```
+
+## `src/index.ts`
+
+```typescript
+import http from "node:http";
+
+const server = http.createServer(
+  (_request, response) => {
+    response.writeHead(200, {
+      "Content-Type": "text/plain"
+    });
+
+    response.end(
+      "Hello from TypeScript!"
+    );
+  }
+);
+
+server.listen(3000, () => {
+  console.log(
+    "Server running on port 3000"
+  );
+});
+```
+
+Compile:
+
+```bash
+npx tsc
+```
+
+Run:
+
+```bash
+node dist/index.js
+```
+
+---
+
+# 46. TypeScript with Express
+
+Install:
+
+```bash
+npm install express
+```
+
+Development type packages:
+
+```bash
+npm install -D @types/express
+```
+
+## `src/server.ts`
+
+```typescript
+import express, {
+  Request,
+  Response
+} from "express";
+
+const app = express();
+
+app.use(express.json());
+
+interface User {
+  id: number;
+  name: string;
+}
+
+const users: User[] = [
+  {
+    id: 1,
+    name: "Heng"
+  }
+];
+
+app.get(
+  "/users",
+  (
+    _req: Request,
+    res: Response
+  ) => {
+    res.json(users);
+  }
+);
+
+app.get(
+  "/users/:id",
+  (
+    req: Request,
+    res: Response
+  ) => {
+    const id = Number(req.params.id);
+
+    const user = users.find(
+      user => user.id === id
+    );
+
+    if (!user) {
+      res.status(404).json({
+        message: "User not found"
+      });
+
+      return;
+    }
+
+    res.json(user);
+  }
+);
+
+app.listen(3000, () => {
+  console.log(
+    "Server running on port 3000"
+  );
+});
+```
+
+---
+
+# 47. TypeScript with React
+
+TypeScript is commonly used with React.
+
+Create a React project:
+
+```bash
+npm create vite@latest my-react-app -- --template react-ts
+```
+
+Example component:
+
+```tsx
+interface UserCardProps {
+  name: string;
+  age: number;
+}
+
+function UserCard({
+  name,
+  age
+}: UserCardProps) {
+  return (
+    <div>
+      <h2>{name}</h2>
+      <p>Age: {age}</p>
+    </div>
+  );
+}
+
+export default UserCard;
+```
+
+Usage:
+
+```tsx
+import UserCard from "./UserCard";
+
+function App() {
+  return (
+    <main>
+      <UserCard
+        name="Heng"
+        age={20}
+      />
+    </main>
+  );
+}
+
+export default App;
+```
+
+---
+
+# 48. Async/Await
+
+TypeScript works with Promises.
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+}
+
+async function getUser(
+  id: number
+): Promise<User> {
+  const response =
+    await fetch(
+      `https://api.example.com/users/${id}`
+    );
+
+  if (!response.ok) {
+    throw new Error(
+      "Failed to fetch user"
+    );
+  }
+
+  const user =
+    await response.json() as User;
+
+  return user;
+}
+```
+
+Usage:
+
+```typescript
+async function main(): Promise<void> {
+  const user =
+    await getUser(1);
+
+  console.log(user.name);
+}
+
+main().catch(error => {
+  console.error(error);
+});
+```
+
+> For real applications, validate external API data at runtime instead of assuming that `as User` proves the server response is valid.
+
+---
+
+# 49. Error Handling
+
+A common pattern:
+
+```typescript
+async function main(): Promise<void> {
+  try {
+    const response =
+      await fetch(
+        "https://api.example.com/users"
+      );
 
     if (!response.ok) {
-        throw new Error(`HTTP error: ${response.status}`);
+      throw new Error(
+        `HTTP error: ${response.status}`
+      );
     }
 
-    const data: ApiUser = await response.json();
-    return data;
+    const data =
+      await response.json();
+
+    console.log(data);
+  } catch (error: unknown) {
+    if (error instanceof Error) {
+      console.error(
+        error.message
+      );
+    } else {
+      console.error(
+        "Unknown error"
+      );
+    }
+  }
 }
 
-// Running multiple promises in parallel
-async function fetchMultipleUsers(ids: number[]): Promise<ApiUser[]> {
-    const promises = ids.map(id => getUserFromApi(id));
-    return Promise.all(promises);
-}
+main();
 ```
+
+Using `unknown` for caught errors is safer than assuming every thrown value is an `Error`.
 
 ---
 
-## 17. Working with the DOM
+# 50. tsconfig.json
 
-```typescript
-// TypeScript understands DOM types out of the box (lib.dom.d.ts)
-
-// querySelector returns `Element | null`, so narrowing is required
-const button = document.querySelector<HTMLButtonElement>("#submit-btn");
-
-if (button) {
-    button.addEventListener("click", (event: MouseEvent) => {
-        console.log("Button clicked!", event.target);
-    });
-}
-
-// getElementById with a type assertion
-const input = document.getElementById("username") as HTMLInputElement;
-input.value = "Sophea"; // TS now knows this is an input element with a .value property
-
-// Typing a custom event handler
-function handleFormSubmit(event: SubmitEvent): void {
-    event.preventDefault();
-    const form = event.target as HTMLFormElement;
-    const formData = new FormData(form);
-    console.log(formData.get("username"));
-}
-
-const form = document.querySelector<HTMLFormElement>("#my-form");
-form?.addEventListener("submit", handleFormSubmit);
-```
-
----
-
-## 18. tsconfig.json
-
-The `tsconfig.json` file controls how TypeScript compiles your project.
+A common strict configuration:
 
 ```json
 {
   "compilerOptions": {
-    "target": "ES2020",              // JavaScript version to compile down to
-    "module": "commonjs",             // Module system (or "ESNext" for modern bundlers)
-    "lib": ["ES2020", "DOM"],         // Available built-in type definitions
-    "outDir": "./dist",               // Where compiled .js files go
-    "rootDir": "./src",               // Where your .ts source files live
-
-    "strict": true,                   // Enables ALL strict type-checking options (recommended)
-    "noImplicitAny": true,            // Error on variables with an implicit `any` type
-    "strictNullChecks": true,         // null/undefined must be handled explicitly
-    "noUnusedLocals": true,           // Error on unused local variables
-    "noUnusedParameters": true,       // Error on unused function parameters
-
-    "esModuleInterop": true,          // Better interop between CommonJS and ES modules
-    "skipLibCheck": true,             // Skip type-checking of .d.ts files (faster builds)
-    "forceConsistentCasingInFileNames": true,
-
-    "declaration": true,              // Generate .d.ts type declaration files
-    "sourceMap": true                 // Generate source maps for debugging
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
   },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src"]
 }
 ```
 
-```bash
-# Compile the whole project according to tsconfig.json
-tsc
+For browser applications, the exact `module`, `moduleResolution`, and library settings may differ depending on the build tool.
 
-# Watch mode — recompiles automatically on file changes
-tsc --watch
+---
+
+# 51. Strict Mode
+
+One of the most important TypeScript settings is:
+
+```json
+{
+  "compilerOptions": {
+    "strict": true
+  }
+}
 ```
 
----
+Strict mode enables stronger type checking.
 
-## 19. Best Practices
-
-- ✅ Enable `strict: true` in `tsconfig.json` — catches far more bugs at compile time
-- ✅ Avoid `any` — use `unknown` when the type is genuinely uncertain, then narrow it
-- ✅ Prefer `interface` for object shapes, `type` for unions/intersections/complex compositions
-- ✅ Let TypeScript infer types where obvious (`let x = 5`) — only annotate when it adds clarity
-- ✅ Use utility types (`Partial`, `Pick`, `Omit`) instead of duplicating similar interfaces
-- ✅ Use discriminated unions instead of optional fields for mutually exclusive states
-- ✅ Avoid non-null assertions (`!`) unless you are certain — prefer proper narrowing
-- ✅ Keep types close to where they're used; share common types in a dedicated `types.ts`
-- ✅ Use `readonly` and `as const` to prevent accidental mutation
-- ✅ Run `tsc --noEmit` in CI to type-check without generating output files
-
----
-
-## 20. Full Example Project
-
-A simple **Task Manager** demonstrating interfaces, generics, enums, and classes together:
+It helps detect problems such as:
 
 ```typescript
-// types.ts
-export enum Priority {
-    Low = "LOW",
-    Medium = "MEDIUM",
-    High = "HIGH"
-}
+let name: string;
 
-export interface Task {
-    id: number;
-    title: string;
-    completed: boolean;
-    priority: Priority;
-    dueDate?: Date;
-}
+console.log(name);
 ```
 
+Or:
+
 ```typescript
-// taskManager.ts
-import { Task, Priority } from "./types";
-
-export class TaskManager {
-    private tasks: Task[] = [];
-    private nextId: number = 1;
-
-    addTask(title: string, priority: Priority = Priority.Medium, dueDate?: Date): Task {
-        const task: Task = {
-            id: this.nextId++,
-            title,
-            completed: false,
-            priority,
-            dueDate
-        };
-        this.tasks.push(task);
-        return task;
-    }
-
-    completeTask(id: number): Task | undefined {
-        const task = this.tasks.find(t => t.id === id);
-        if (task) {
-            task.completed = true;
-        }
-        return task;
-    }
-
-    getTasksByPriority(priority: Priority): Task[] {
-        return this.tasks.filter(t => t.priority === priority);
-    }
-
-    getPendingTasks(): Task[] {
-        return this.tasks.filter(t => !t.completed);
-    }
-
-    getSummary(): Record<Priority, number> {
-        const summary = {
-            [Priority.Low]: 0,
-            [Priority.Medium]: 0,
-            [Priority.High]: 0
-        };
-
-        this.tasks.forEach(task => {
-            summary[task.priority]++;
-        });
-
-        return summary;
-    }
+function greet(
+  name: string
+): string {
+  return name;
 }
+
+// Error:
+// greet(null);
 ```
 
-```typescript
-// main.ts
-import { TaskManager } from "./taskManager";
-import { Priority } from "./types";
+## Recommended
 
-const manager = new TaskManager();
+For new projects:
 
-manager.addTask("Write documentation", Priority.High);
-manager.addTask("Fix login bug", Priority.High);
-manager.addTask("Update dependencies", Priority.Low);
-manager.addTask("Review pull request", Priority.Medium);
-
-console.log("Pending tasks:", manager.getPendingTasks().length); // 4
-
-manager.completeTask(1);
-console.log("Pending after completing #1:", manager.getPendingTasks().length); // 3
-
-console.log("High-priority tasks:", manager.getTasksByPriority(Priority.High).length); // 2
-
-console.log("Summary:", manager.getSummary());
-// { LOW: 1, MEDIUM: 1, HIGH: 2 }
+```json
+{
+  "compilerOptions": {
+    "strict": true
+  }
+}
 ```
 
 ---
 
-## 21. Resources
+# 52. Best Practices
 
-- Official docs: `https://www.typescriptlang.org/docs/`
-- TypeScript Playground (try it online): `https://www.typescriptlang.org/play`
-- Type Challenges (practice advanced types): `https://github.com/type-challenges/type-challenges`
+## 1. Avoid `any`
+
+Bad:
+
+```typescript
+function processData(
+  data: any
+): any {
+  return data;
+}
+```
+
+Better:
+
+```typescript
+function processData<T>(
+  data: T
+): T {
+  return data;
+}
+```
 
 ---
 
-<p align="center">
-  Made with ❤️ for developers learning TypeScript.
-</p>
+## 2. Prefer `unknown` for unknown data
+
+Bad:
+
+```typescript
+const data: any = getData();
+```
+
+Better:
+
+```typescript
+const data: unknown = getData();
+```
+
+Then narrow it:
+
+```typescript
+if (
+  typeof data === "string"
+) {
+  console.log(
+    data.toUpperCase()
+  );
+}
+```
+
+---
+
+## 3. Use meaningful names
+
+Bad:
+
+```typescript
+const x: number = 100;
+```
+
+Better:
+
+```typescript
+const productPrice: number = 100;
+```
+
+---
+
+## 4. Use interfaces/types consistently
+
+Instead of repeating:
+
+```typescript
+const user: {
+  id: number;
+  name: string;
+} = {
+  id: 1,
+  name: "Heng"
+};
+```
+
+Use:
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+}
+
+const user: User = {
+  id: 1,
+  name: "Heng"
+};
+```
+
+---
+
+## 5. Let TypeScript infer obvious types
+
+Instead of:
+
+```typescript
+const name: string = "Heng";
+const age: number = 20;
+const active: boolean = true;
+```
+
+You can write:
+
+```typescript
+const name = "Heng";
+const age = 20;
+const active = true;
+```
+
+TypeScript already knows their types.
+
+Explicit annotations are useful when they improve clarity, define APIs, or prevent unwanted inference.
+
+---
+
+# 53. Common Mistakes
+
+## Mistake 1 — Using `any` everywhere
+
+```typescript
+const user: any = {};
+```
+
+### Problem
+
+You lose much of TypeScript's safety.
+
+### Better
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+}
+
+const user: User = {
+  id: 1,
+  name: "Heng"
+};
+```
+
+---
+
+## Mistake 2 — Confusing `unknown` and `any`
+
+`any`:
+
+```typescript
+let value: any = "hello";
+
+value.toUpperCase();
+value.foo.bar();
+```
+
+TypeScript allows unsafe operations.
+
+`unknown`:
+
+```typescript
+let value: unknown = "hello";
+
+if (typeof value === "string") {
+  value.toUpperCase();
+}
+```
+
+Much safer.
+
+---
+
+## Mistake 3 — Thinking TypeScript validates runtime data
+
+This does not validate data:
+
+```typescript
+const user =
+  data as User;
+```
+
+It only tells the compiler how you want to treat `data`.
+
+For untrusted external data, use runtime validation.
+
+---
+
+## Mistake 4 — Using non-null assertion carelessly
+
+```typescript
+const element =
+  document.getElementById("app")!;
+```
+
+The `!` tells TypeScript:
+
+> "Trust me, this isn't null."
+
+If that assumption is false, runtime code can fail.
+
+Safer:
+
+```typescript
+const element =
+  document.getElementById("app");
+
+if (element) {
+  element.textContent =
+    "Hello";
+}
+```
+
+---
+
+# 54. Advanced Project Example
+
+Let's build a small type-safe User API structure.
+
+## Project Structure
+
+```text
+typescript-api/
+│
+├── src/
+│   ├── types/
+│   │   └── user.ts
+│   │
+│   ├── services/
+│   │   └── userService.ts
+│   │
+│   ├── controllers/
+│   │   └── userController.ts
+│   │
+│   └── index.ts
+│
+├── package.json
+└── tsconfig.json
+```
+
+---
+
+## `src/types/user.ts`
+
+```typescript
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export interface CreateUserInput {
+  name: string;
+  email: string;
+}
+
+export interface UpdateUserInput {
+  name?: string;
+  email?: string;
+}
+```
+
+---
+
+## `src/services/userService.ts`
+
+```typescript
+import {
+  User,
+  CreateUserInput,
+  UpdateUserInput
+} from "../types/user";
+
+export class UserService {
+  private users: User[] = [];
+
+  private nextId = 1;
+
+  create(
+    input: CreateUserInput
+  ): User {
+    const user: User = {
+      id: this.nextId++,
+      name: input.name,
+      email: input.email
+    };
+
+    this.users.push(user);
+
+    return user;
+  }
+
+  findAll(): User[] {
+    return this.users;
+  }
+
+  findById(
+    id: number
+  ): User | undefined {
+    return this.users.find(
+      user => user.id === id
+    );
+  }
+
+  update(
+    id: number,
+    input: UpdateUserInput
+  ): User | undefined {
+    const user =
+      this.findById(id);
+
+    if (!user) {
+      return undefined;
+    }
+
+    if (input.name !== undefined) {
+      user.name = input.name;
+    }
+
+    if (input.email !== undefined) {
+      user.email = input.email;
+    }
+
+    return user;
+  }
+
+  delete(
+    id: number
+  ): boolean {
+    const index =
+      this.users.findIndex(
+        user => user.id === id
+      );
+
+    if (index === -1) {
+      return false;
+    }
+
+    this.users.splice(index, 1);
+
+    return true;
+  }
+}
+```
+
+---
+
+## `src/index.ts`
+
+```typescript
+import { UserService } from "./services/userService";
+
+const userService =
+  new UserService();
+
+const user =
+  userService.create({
+    name: "Heng",
+    email: "heng@example.com"
+  });
+
+console.log("Created:");
+console.log(user);
+
+console.log("All users:");
+console.log(
+  userService.findAll()
+);
+
+userService.update(
+  user.id,
+  {
+    name: "Heng Updated"
+  }
+);
+
+console.log("Updated:");
+console.log(
+  userService.findById(user.id)
+);
+
+userService.delete(
+  user.id
+);
+
+console.log("After delete:");
+console.log(
+  userService.findAll()
+);
+```
+
+---
+
+# 55. Learning Roadmap
+
+## 🟢 Beginner
+
+Learn these first:
+
+```text
+1. What is TypeScript?
+2. Installation
+3. Variables
+4. Primitive types
+5. Arrays
+6. Objects
+7. Functions
+8. Interfaces
+9. Type aliases
+10. Union types
+11. Optional properties
+12. Type inference
+```
+
+Example:
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+}
+
+function printUser(
+  user: User
+): void {
+  console.log(
+    `${user.id}: ${user.name}`
+  );
+}
+
+printUser({
+  id: 1,
+  name: "Heng"
+});
+```
+
+---
+
+# 🟡 Intermediate
+
+Next learn:
+
+```text
+1. Generics
+2. Classes
+3. Inheritance
+4. Access modifiers
+5. Abstract classes
+6. Modules
+7. Enums
+8. Type narrowing
+9. Type predicates
+10. Utility types
+11. Async/Await
+12. Error handling
+13. API integration
+```
+
+Example:
+
+```typescript
+interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+}
+
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+}
+
+const response: ApiResponse<Product[]> = {
+  success: true,
+  data: [
+    {
+      id: 1,
+      name: "Laptop",
+      price: 1000
+    }
+  ]
+};
+
+console.log(
+  response.data[0].name
+);
+```
+
+---
+
+# 🔴 Advanced
+
+Learn:
+
+```text
+1. keyof
+2. typeof
+3. Indexed access types
+4. Conditional types
+5. Mapped types
+6. Template literal types
+7. Discriminated unions
+8. Function overloads
+9. Type predicates
+10. Declaration files
+11. Generic constraints
+12. Advanced utility types
+13. Type-safe API architecture
+14. Runtime validation
+15. TypeScript compiler configuration
+```
+
+---
+
+# 🧠 TypeScript Mental Model
+
+A useful way to understand TypeScript:
+
+```text
+                    TypeScript
+                        │
+        ┌───────────────┼───────────────┐
+        │               │               │
+      Types          Tooling        Compiler
+        │               │               │
+   ┌────┼────┐      IDE Support      JavaScript
+   │    │    │
+ string number object
+        │
+   ┌────┼─────────┐
+   │    │         │
+interface type   generic
+```
+
+---
+
+# 🛠 Recommended Project Structure
+
+For a larger TypeScript application:
+
+```text
+src/
+│
+├── config/
+│   └── config.ts
+│
+├── controllers/
+│   └── userController.ts
+│
+├── services/
+│   └── userService.ts
+│
+├── repositories/
+│   └── userRepository.ts
+│
+├── models/
+│   └── user.ts
+│
+├── types/
+│   └── user.ts
+│
+├── utils/
+│   └── helper.ts
+│
+├── routes/
+│   └── userRoutes.ts
+│
+└── index.ts
+```
+
+This separation makes large applications easier to maintain.
+
+---
+
+# 🇰🇭 Important Khmer Summary
+
+## TypeScript គឺជាអ្វី?
+
+TypeScript គឺជា Superset របស់ JavaScript ដែលបន្ថែម Type System ទៅលើ JavaScript។
+
+```text
+TypeScript
+     ↓
+Compile
+     ↓
+JavaScript
+     ↓
+Browser / Node.js
+```
+
+## Type សំខាន់ៗ
+
+```typescript
+string
+number
+boolean
+null
+undefined
+bigint
+symbol
+object
+unknown
+any
+never
+void
+```
+
+## Concept ដែលត្រូវចេះ
+
+```text
+Variable
+     ↓
+Primitive Types
+     ↓
+Array
+     ↓
+Object
+     ↓
+Interface / Type
+     ↓
+Function
+     ↓
+Union
+     ↓
+Generic
+     ↓
+Class
+     ↓
+Module
+     ↓
+Utility Types
+     ↓
+Advanced Types
+```
+
+---
+
+# 💡 TypeScript Cheat Sheet
+
+## Variables
+
+```typescript
+let name: string = "Heng";
+let age: number = 20;
+let active: boolean = true;
+```
+
+## Array
+
+```typescript
+const names: string[] = [
+  "Heng",
+  "Dara"
+];
+```
+
+## Object
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+}
+```
+
+## Function
+
+```typescript
+function add(
+  a: number,
+  b: number
+): number {
+  return a + b;
+}
+```
+
+## Union
+
+```typescript
+let id: string | number;
+```
+
+## Generic
+
+```typescript
+function identity<T>(
+  value: T
+): T {
+  return value;
+}
+```
+
+## Optional
+
+```typescript
+interface User {
+  name: string;
+  email?: string;
+}
+```
+
+## Readonly
+
+```typescript
+interface User {
+  readonly id: number;
+}
+```
+
+## keyof
+
+```typescript
+type UserKey = keyof User;
+```
+
+## typeof
+
+```typescript
+const user = {
+  id: 1,
+  name: "Heng"
+};
+
+type User = typeof user;
+```
+
+## Partial
+
+```typescript
+type UpdateUser =
+  Partial<User>;
+```
+
+## Pick
+
+```typescript
+type UserPreview =
+  Pick<User, "id" | "name">;
+```
+
+## Omit
+
+```typescript
+type PublicUser =
+  Omit<User, "password">;
+```
+
+## Record
+
+```typescript
+type Users =
+  Record<string, User>;
+```
+
+---
+
+# 🚀 Final TypeScript Checklist
+
+Before saying you know TypeScript, make sure you understand:
+
+* [ ] Variables
+* [ ] Type inference
+* [ ] Primitive types
+* [ ] Arrays
+* [ ] Tuples
+* [ ] Objects
+* [ ] Interfaces
+* [ ] Type aliases
+* [ ] Union types
+* [ ] Literal types
+* [ ] Functions
+* [ ] Optional parameters
+* [ ] Default parameters
+* [ ] Rest parameters
+* [ ] Enums
+* [ ] `any`
+* [ ] `unknown`
+* [ ] `never`
+* [ ] `void`
+* [ ] Type assertions
+* [ ] Type narrowing
+* [ ] Generics
+* [ ] Generic constraints
+* [ ] Generic interfaces
+* [ ] Generic classes
+* [ ] Classes
+* [ ] Access modifiers
+* [ ] Inheritance
+* [ ] Abstract classes
+* [ ] Getters/setters
+* [ ] Static members
+* [ ] Modules
+* [ ] Utility types
+* [ ] `keyof`
+* [ ] `typeof`
+* [ ] Indexed access types
+* [ ] Conditional types
+* [ ] Mapped types
+* [ ] Template literal types
+* [ ] Discriminated unions
+* [ ] Function overloads
+* [ ] Type predicates
+* [ ] Declaration files
+* [ ] Async/Await
+* [ ] Error handling
+* [ ] `tsconfig.json`
+* [ ] Strict mode
+* [ ] Node.js + TypeScript
+* [ ] Express + TypeScript
+* [ ] React + TypeScript
+* [ ] Type-safe API architecture
+* [ ] Runtime validation
+
+---
+
+# 🎯 Recommended Learning Order
+
+```text
+BEGINNER
+   │
+   ├── JavaScript fundamentals
+   │
+   ├── TypeScript basics
+   │
+   ├── Primitive types
+   │
+   ├── Arrays / Objects
+   │
+   ├── Functions
+   │
+   └── Interface / Type
+   │
+   ▼
+INTERMEDIATE
+   │
+   ├── Union / Intersection
+   ├── Generics
+   ├── Classes
+   ├── Modules
+   ├── Type Narrowing
+   ├── Utility Types
+   └── Async/Await
+   │
+   ▼
+ADVANCED
+   │
+   ├── keyof
+   ├── typeof
+   ├── Conditional Types
+   ├── Mapped Types
+   ├── Template Literal Types
+   ├── Discriminated Unions
+   ├── Type Predicates
+   └── Advanced Generics
+   │
+   ▼
+PROFESSIONAL
+   │
+   ├── Node.js
+   ├── Express
+   ├── React
+   ├── API Architecture
+   ├── Runtime Validation
+   ├── Testing
+   ├── Database Types
+   └── Large-scale Project Architecture
+```
+
+---
+
+# ⭐ Final Advice
+
+TypeScript is not just about adding types like:
+
+```typescript
+const name: string = "Heng";
+```
+
+The real power comes from designing **safe and reusable types**:
+
+```typescript
+interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+}
+
+type UserResponse =
+  ApiResponse<User>;
+
+type UserListResponse =
+  ApiResponse<User[]>;
+```
+
+Then combine these concepts:
+
+```text
+TypeScript
+   +
+JavaScript
+   +
+Generics
+   +
+Interfaces
+   +
+Type Narrowing
+   +
+Utility Types
+   +
+API Design
+   +
+Runtime Validation
+   +
+Clean Architecture
+   =
+Professional TypeScript Development
+```
+
+> **English:** Learn the basic type system first, then generics and narrowing, and finally advanced type manipulation.
+>
+> **ខ្មែរ:** រៀន Type មូលដ្ឋានជាមុន បន្ទាប់មក Generics និង Type Narrowing ហើយចុងក្រោយរៀន Advanced Types។ កុំចាប់ផ្តើមពី Advanced Types មុនពេលយល់ពី JavaScript និង TypeScript fundamentals។
